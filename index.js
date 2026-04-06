@@ -28,7 +28,7 @@ const httpClient = axios.create({
         'Content-Type': 'application/json',
         ...(LIGHTRAG_API_KEY && { 'X-API-Key': LIGHTRAG_API_KEY }),
     },
-    timeout: 30000
+    timeout: parseInt(process.env.LIGHTRAG_TIMEOUT || '30000')
 });
 
 // Create MCP server
